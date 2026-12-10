@@ -14,6 +14,8 @@
 | 2026-12-10 | Etapa 4 entregada: `proveedores.csv` (18 entradas: 7 tiendas oficiales, 3 minoristas multimarca, 3 couriers, 2 canales mayoristas, 1 descartado, 2 servicios legales) | — | **Pendiente de aprobación** |
 | 2026-12-10 | Ampliar el catálogo a 50 productos con zapatos y accesorios, basado en tendencias de TikTok y Lyst (`productos.csv`, `tendencias_tiktok.md`) | Pedido del fundador | Aprobada (por el fundador) |
 | 2026-12-10 | Incluir los 50 productos en el catálogo, también los que se recomendó descartar (Tod's, Golden Goose, Goyard, Hermès, Moncler, prendas de clima frío) y los de comparación (Ralph Lauren, Lacoste, Tommy, Ray-Ban). Condiciones: todo bajo pedido, pago 100% anticipado y compra solo en canal oficial; Goyard y Hermès solo si existe canal oficial verificable | Decisión del fundador; el asesor advirtió riesgo de falsificación, ticket alto y poco ajuste al clima | Aprobada (por el fundador) |
+| 2026-12-10 | Saltar la Etapa 5 (modelo financiero). Riesgo advertido: no hay precios de venta calculados; no publicar precios en el contenido y cotizar a mano | Decisión del fundador | Aprobada (por el fundador) |
+| 2026-12-10 | Etapa 6 entregada: `contenido.md` (30 vídeos, 14-dic-2026 a 12-ene-2027; Instagram 10:00 y TikTok 18:00) | — | **Pendiente de aprobación** |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 
