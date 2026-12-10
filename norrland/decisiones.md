@@ -15,7 +15,9 @@
 | 2026-12-10 | Ampliar el catálogo a 50 productos con zapatos y accesorios, basado en tendencias de TikTok y Lyst (`productos.csv`, `tendencias_tiktok.md`) | Pedido del fundador | Aprobada (por el fundador) |
 | 2026-12-10 | Incluir los 50 productos en el catálogo, también los que se recomendó descartar (Tod's, Golden Goose, Goyard, Hermès, Moncler, prendas de clima frío) y los de comparación (Ralph Lauren, Lacoste, Tommy, Ray-Ban). Condiciones: todo bajo pedido, pago 100% anticipado y compra solo en canal oficial; Goyard y Hermès solo si existe canal oficial verificable | Decisión del fundador; el asesor advirtió riesgo de falsificación, ticket alto y poco ajuste al clima | Aprobada (por el fundador) |
 | 2026-12-10 | Saltar la Etapa 5 (modelo financiero). Riesgo advertido: no hay precios de venta calculados; no publicar precios en el contenido y cotizar a mano | Decisión del fundador | Aprobada (por el fundador) |
-| 2026-12-10 | Etapa 6 entregada: `contenido.md` (30 vídeos, 14-dic-2026 a 12-ene-2027; Instagram 10:00 y TikTok 18:00) | — | **Pendiente de aprobación** |
+| 2026-12-10 | Etapa 6 entregada: `contenido.md` (30 vídeos, 14-dic-2026 a 12-ene-2027; Instagram 10:00 y TikTok 18:00) | — | Aprobada (por el fundador) |
+| 2026-12-10 | Crear en Canva los 7 vídeos de la semana 1 para revisión antes de programar en Metricool | — | Aprobada (por el fundador) |
+| 2026-12-10 | Canva bloqueó la creación de diseños y de imágenes (desactivadas por el administrador del equipo). Los 7 vídeos se generaron como MP4 fuera de Canva (`videos/semana1/`), sin voz ni música, para terminarlos en Canva o CapCut. Corregido el guion del día 5 (GANT) con un dato verificado | No eludir la restricción del administrador | **Pendiente de revisión** |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 

@@ -129,16 +129,17 @@ Formato de cada guion: **Gancho** (primeros 2 segundos) → **Voz** (texto para 
 - **Llamada a la acción:** "Escribinos 'REGALO' para cotizar."
 - **Hashtags:** #regalosparaél #regalosnavidad #costarica #oldmoney #estilomasculino
 
-**Día 5 · vie 18-dic · Pilar B · "GANT: la marca de la oxford"**
-- **Gancho:** "La camisa que usan en Estocolmo tiene historia en Estados Unidos."
-- **Voz:** "GANT empezó haciendo camisas oxford y hoy es una de las marcas preppy más fuertes de Suecia. Polo con escudo pequeño, oxford de botones en el cuello, chinos. Clásico, sin ruido."
+**Día 5 · vie 18-dic · Pilar B · "GANT: preppy con sede en Estocolmo"**
+- **Gancho:** "La marca preppy con sede en Estocolmo… nació en Estados Unidos."
+- **Voz:** "GANT nació en 1949 en New Haven, Estados Unidos, haciendo camisas. Hoy su sede global está en Estocolmo. Polo con escudo pequeño, oxford con cuello abotonado, chinos. Clásico, sin ruido."
+- **Dato verificado:** fundada en 1949 en New Haven (EE. UU.) como fabricante de camisas; sede global en Estocolmo ([Wikipedia](https://en.wikipedia.org/wiki/Gant_(company)); [GANT, historia](https://www.gant.com/heritage)). *Corregido:* no se pudo confirmar que "empezara con la camisa oxford".
 - **Visual:** oxford y polo lisos, detalle del cuello button-down, texto con datos de la marca. **Sin fotos de campaña de GANT.**
 - **Llamada a la acción:** "¿Te la traemos? Escribinos."
 - **Hashtags:** #gant #oxfordshirt #preppy #grisch #modamasculina
 
 **Día 6 · sáb 19-dic · Pilar E · "¿Cuál usarías?"**
 - **Gancho:** "Tres polos, tres estilos. Solo podés elegir uno."
-- **Voz:** "El sueco, el inglés o el francés. GANT, Fred Perry o Lacoste. Comentá 1, 2 o 3."
+- **Voz:** "El sueco-americano, el inglés o el francés. GANT, Fred Perry o Lacoste. Comentá 1, 2 o 3."
 - **Visual:** pantalla dividida en 3 con número grande (siluetas o ilustraciones de polo, sin fotos de marca).
 - **Llamada a la acción:** "Comentá tu número."
 - **Hashtags:** #fredperry #gant #lacoste #polo #costarica
