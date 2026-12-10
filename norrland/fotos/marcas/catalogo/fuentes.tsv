@@ -4,13 +4,14 @@ indice_productos_csv	http	imagen	pagina
 02	200 image/jpeg	https://gant.com/on/demandware.static/-/Sites-gant-master/default/dw6abef946/PhotoStudio/time__1782895219__202603-3000200-110-flat-fv-1.jpg	https://gant.com/p/classic-regular-oxford-shirt-white/3000200-110
 03	200 image/jpeg	https://gant.com/on/demandware.static/-/Sites-gant-master/default/dw78e3f2e8/PhotoStudio/time__1779699905__202602-8030170-435-flat-fv-1.jpg	https://gant.com/p/cotton-knit-half-zip-sweater-crisp-blue/8030170-435
 04	200 image/jpeg	https://gant.com/on/demandware.static/-/Sites-gant-master/default/dw3815ccdb/PhotoStudio/time__1793349611__202604-1501001-248-flat-fv-1.jpg	https://gant.com/p/classic-regular-chinos-dark-khaki/1501001-248
-05	200 image/jpeg	https://morris.centracdn.net/client/dynamic/images/652_5900e11262-801203-oxford-button-down-shirt-60-navy-2.jpg	(detalle de la prenda)
-06	200 image/jpeg	https://morris.centracdn.net/client/dynamic/images/2437_f73cf8d325-901362-jake-half-zip-75-olive-5.jpg	(detalle de la prenda)
-07	200 image/jpeg	https://morris.centracdn.net/client/dynamic/images/2321_223bd222ef-901337-hertford-half-zip-47-wine-red-4.jpg	(detalle de la prenda, recortado)
+05	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/21748111r_1.jpg	Care of Carl (minorista autorizado)
+06	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/21417911r_1.jpg	Care of Carl (minorista autorizado)
+07	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/32410111r_1.jpg	Care of Carl (minorista autorizado)
 08	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/12626811r_1.jpg	Care of Carl (minorista autorizado)
 09	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/12626411r_1.jpg	Care of Carl (minorista autorizado)
 11	200 image/png	https://axelarigato.com/api/og/product?src=https%3A%2F%2Fmedia.occtoo.com%2Fa5fb66f4-a21f-4b8f-97f8-f0c65eaef780%2F4b4c1791-2f36-54be-840f-79f417f8ff19%2F28102_PRODUCTPAGE.png	
-12	200 image/jpeg	https://edwin-europe.com/media/catalog/product/cache/6b78ac9ed927a3c2db42a3c84dab4ce5/i/0/i035081_01_7k-st-01.jpg?___store=us-en	
+12	200 image/jpeg	https://edwin-europe.com/media/catalog/product/cache/223e92d070db06814d03e4e3268c3a20/i/0/i035081_01_7k-st-01.jpg	https://edwin-europe.com (Slim Tapered Kaihara Pure Indigo)
+13	200 image/jpeg	https://edwin-europe.com/media/catalog/product/cache/223e92d070db06814d03e4e3268c3a20/I/0/I032060_01_02-ST-01.jpg	https://edwin-europe.com/us-en/slim-tapered-jeans-kaihara-pure-indigo-stretch-denim-13oz-c99-pu1-blue-rinsed-i032060-01-02
 14	200 image/jpeg	https://www.colehaan.com/cdn/shop/files/PNCH-PNY-FLEXCRFT-LF_e_A_C44110-psd.jpg?v=1784740793	
 15	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/10288711r_1.jpg	Care of Carl (minorista autorizado)
 16	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/10298511r_1.jpg	Care of Carl (minorista autorizado)
@@ -20,6 +21,7 @@ indice_productos_csv	http	imagen	pagina
 21	200 image/jpeg	https://gant.com/on/demandware.static/-/Sites-gant-master/default/dw5c332e5b/PhotoStudio/time__1789484130__202604-205620-248-flat-fv-1.jpg	https://gant.com/p/chino-shorts-dark-khaki/205620-248
 23	200 image/jpeg	https://www.lyleandscott.com/cdn/shop/files/SP400VOG_Z99_5.jpg	
 24	200 image/jpeg	https://www.lyleandscott.com/cdn/shop/files/mens-jackets-113372.jpg?v=1726956768	https://www.lyleandscott.com/products/cotton-merino-1-4-zip-jumper-dark-navy
+25	200 image/png	https://media.enad.io/b973eeee-30f2-46d3-9e5d-90ae01af8aac/cx5ru0-2211502_688_a.png	https://sailracing.com/us-en/p/2211502-bowman-logo-polo-688
 26	200 image/png	https://media.enad.io/b973eeee-30f2-46d3-9e5d-90ae01af8aac/yjygai-2331608_999_a.png	
 28	200 image/jpeg	https://nudie.centracdn.net/client/dynamic/images/4995_5a31de280a-113314_lean_dean_dry_black_selvage-flatshot-1200.jpg	
 30	200 image/jpeg	https://sebago-usa.com/cdn/shop/files/Nydock6ad8bf3cef2be16ad8bf3cef36a.486671386ad8bf3cef36a_fc28124d-8770-4a22-b5e9-29df5969a4d0.jpg?v=1792590115&width=1200	
@@ -36,4 +38,4 @@ indice_productos_csv	http	imagen	pagina
 44	200 image/jpeg	https://www.careofcarl.com/bilder/artiklar/zoom/14318010_1.jpg	https://www.careofcarl.com/en/polo-ralph-lauren-classic-sports-cap-beige
 45	200 image/jpeg	https://kangol.com/cdn/shop/files/0287BC_WHITE_f78f4178-e9be-48ad-974e-44ce850acb33.jpg?v=1773312646	
 46	200 image/jpeg	https://gant.com/on/demandware.static/-/Sites-gant-master/default/dwfdcffe1d/PhotoStudio/time__1778518815__202603-4900092-433-flat-fv-1.jpg	https://gant.com/p/melton-cap-evening-blue/4900092-433
-49	200 image/jpeg	https://www.lyleandscott.com/cdn/shop/files/mens-jackets-6897916.jpg	
+49	200 image/jpeg	https://www.lyleandscott.com/cdn/shop/files/mens-jackets-7412008.jpg	https://www.lyleandscott.com/products/1-4-zip-short-sleeve-polo-jet-black

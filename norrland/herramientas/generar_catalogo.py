@@ -22,6 +22,26 @@ W, H = 1080, 1350
 BG, INK, SOFT, LINE = "#E1E1E2", "#2B2B2B", "#77777A", "#C4C4C7"
 INTER = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
 EXCLUIR = {"Goyard", "Hermès"}
+# Fuera del catálogo hasta tener foto de un canal oficial (fila de productos.csv: motivo).
+SIN_FOTO = {
+    10: "Peak Performance: la tienda oficial bloquea descargas y ningún minorista revisado lo tiene",
+    29: "Peak Performance: igual que el anterior",
+    19: "Tommy Hilfiger: la tienda oficial bloquea descargas",
+    33: "Tod's: la tienda oficial bloquea descargas",
+    43: "Fred Perry gorra: la tienda oficial bloquea descargas",
+    27: "Fred Perry Harrington: agotado en Care of Carl; la tienda oficial bloquea descargas",
+    22: "Morris Douglas lino: agotado en Care of Carl y en la tienda oficial",
+    41: "GANT tarjetero: no está a la venta en gant.com (solo dentro del set de regalo)",
+}
+# Nombre que se muestra cuando la foto es de la versión vigente más cercana del mismo modelo.
+NOMBRE = {
+    6: "Half Zip de merino (John Merino)",
+    7: "Hertford Cable Half Zip",
+    17: "Chaleco de plumas Contrin",
+    25: "Bowman Logo Polo",
+    15: "Slim Fit Piqué Polo",
+    13: "ED-80 Slim Tapered (Kaihara stretch)",
+}
 FECHA = "Diciembre 2026"
 
 CATEGORIAS = [  # (título, subtítulo, prefijos de categoria_prenda)
@@ -114,13 +134,31 @@ def wrap(d, text, font, width):
 FOTOS = ROOT / "fotos" / "marcas" / "catalogo"  # fotos oficiales, nombre = fila de productos.csv
 
 
+def recortar_borde(im, tol=12):
+    """Quita el marco liso alrededor de la foto (por ejemplo, el borde blanco de Edwin)."""
+    from PIL import ImageChops
+    bg = Image.new("RGB", im.size, im.getpixel((0, 0)))
+    diff = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > tol else 0)
+    box = diff.getbbox()
+    if not box:
+        return im
+    w, h = box[2] - box[0], box[3] - box[1]
+    # Solo si el marco es claramente un borde (otro color de fondo dentro), no la prenda.
+    inner = im.crop(box)
+    if inner.getpixel((2, 2)) != im.getpixel((0, 0)) and w * h < 0.95 * im.width * im.height and \
+            sum(abs(a - b) for a, b in zip(inner.getpixel((2, 2)), im.getpixel((0, 0)))) > 3 * tol:
+        return inner
+    return im
+
+
 def foto_producto(idx):
     for ext in (".jpg", ".png"):
         p = FOTOS / f"{idx:02d}{ext}"
         if p.exists():
             im = Image.open(p).convert("RGBA")
             white = Image.new("RGBA", im.size, "white")
-            return Image.alpha_composite(white, im).convert("RGB")
+            im = Image.alpha_composite(white, im).convert("RGB")
+            return recortar_borde(im)
     return None
 
 
@@ -192,7 +230,7 @@ def main(out):
     rows = []
     for k, r in enumerate(csv.DictReader(open(ROOT / "productos.csv", encoding="utf-8"))):
         r["_idx"] = k  # fila en productos.csv = nombre de la foto
-        if r["marca"] not in EXCLUIR:
+        if r["marca"] not in EXCLUIR and k not in SIN_FOTO:
             rows.append(r)
     pages = [portada(), como_funciona(2)]
     usados = set()
@@ -200,7 +238,7 @@ def main(out):
         items = []
         for i, r in enumerate(rows):
             if any(r["categoria_prenda"].startswith(p) for p in prefs):
-                items.append((r["marca"], r["modelo_exacto"], r["_idx"]))
+                items.append((r["marca"], NOMBRE.get(r["_idx"], r["modelo_exacto"]), r["_idx"]))
                 usados.add(i)
         items.sort(key=lambda it: not any((FOTOS / f"{it[2]:02d}{e}").exists() for e in (".jpg", ".png")))
         pages += categoria_pages(num, title, sub, items, len(pages) + 1)
