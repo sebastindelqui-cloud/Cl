@@ -12,7 +12,8 @@
 | 2026-12-10 | Etapa 3 entregada: `productos.csv` (18 productos: 6 vender, 7 probar, 3 descartar, 2 de comparación) | — | Aprobada (por el fundador) |
 | 2026-12-10 | El fundador conseguirá los precios de un polo básico en las tiendas Ralph Lauren y Lacoste de Multiplaza Escazú | Comparar precio local vs. costo puesto en CR | Tarea pendiente (fundador) |
 | 2026-12-10 | Etapa 4 entregada: `proveedores.csv` (18 entradas: 7 tiendas oficiales, 3 minoristas multimarca, 3 couriers, 2 canales mayoristas, 1 descartado, 2 servicios legales) | — | **Pendiente de aprobación** |
-| 2026-12-10 | Ampliar el catálogo a 50 productos con zapatos y accesorios, basado en tendencias de TikTok y Lyst (`productos.csv`, `tendencias_tiktok.md`) | Pedido del fundador | **Pendiente de aprobación** |
+| 2026-12-10 | Ampliar el catálogo a 50 productos con zapatos y accesorios, basado en tendencias de TikTok y Lyst (`productos.csv`, `tendencias_tiktok.md`) | Pedido del fundador | Aprobada (por el fundador) |
+| 2026-12-10 | Incluir los 50 productos en el catálogo, también los que se recomendó descartar (Tod's, Golden Goose, Goyard, Hermès, Moncler, prendas de clima frío) y los de comparación (Ralph Lauren, Lacoste, Tommy, Ray-Ban). Condiciones: todo bajo pedido, pago 100% anticipado y compra solo en canal oficial; Goyard y Hermès solo si existe canal oficial verificable | Decisión del fundador; el asesor advirtió riesgo de falsificación, ticket alto y poco ajuste al clima | Aprobada (por el fundador) |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 
