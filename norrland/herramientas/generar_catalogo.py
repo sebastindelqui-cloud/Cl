@@ -4,6 +4,8 @@
 Lee productos.csv. No muestra precios: el precio final en colones depende del courier y de los
 impuestos, que todavía están POR VERIFICAR, así que se cotiza caso por caso.
 Excluye Goyard y Hermès mientras no haya un canal oficial verificable (regla 3; decisiones.md).
+Fotos: las oficiales de cada marca (fotos/marcas/catalogo/, fuentes en fuentes.tsv); el
+fundador indicó que las marcas dieron permiso. Sin foto, la tarjeta muestra la marca.
 Estilo del logo: fondo gris claro, NORRLAND espaciado en serif (Cormorant Garamond, licencia OFL).
 
 Uso:  python3 generar_catalogo.py <carpeta_salida>
@@ -12,7 +14,7 @@ import csv
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "marca" / "fuentes"
@@ -109,27 +111,60 @@ def wrap(d, text, font, width):
     return lines + [cur]
 
 
-def categoria_pages(num, title, sub, items, start_n, per_page=8):
+FOTOS = ROOT / "fotos" / "marcas" / "catalogo"  # fotos oficiales, nombre = fila de productos.csv
+
+
+def foto_producto(idx):
+    for ext in (".jpg", ".png"):
+        p = FOTOS / f"{idx:02d}{ext}"
+        if p.exists():
+            im = Image.open(p).convert("RGBA")
+            white = Image.new("RGBA", im.size, "white")
+            return Image.alpha_composite(white, im).convert("RGB")
+    return None
+
+
+def tarjeta(marca, modelo, idx, size):
+    """Tarjeta de producto: foto oficial (contenida, sin recortar) o marcador con la marca."""
+    cw, ch = size
+    card = Image.new("RGB", (cw, ch), "white")
+    d = ImageDraw.Draw(card)
+    ph = foto_producto(idx)
+    if ph is not None:
+        bg = ph.getpixel((3, 3))
+        card.paste(bg, [0, 0, cw, ch])
+        ph = ImageOps.contain(ph, (cw - 16, ch - 16), Image.LANCZOS)
+        card.paste(ph, ((cw - ph.width) // 2, (ch - ph.height) // 2))
+    else:
+        card.paste("#D6D6D8", [0, 0, cw, ch])
+        f = serif(40, "Medium")
+        for k, line in enumerate(wrap(d, marca, f, cw - 40)):
+            d.text((cw / 2, ch / 2 - 30 + k * 44), line, font=f, fill=SOFT, anchor="mm")
+        d.text((cw / 2, ch - 40), "Foto al cotizar", font=sans(18), fill=SOFT, anchor="mm")
+    return card
+
+
+def categoria_pages(num, title, sub, items, start_n, per_page=6):
     pages = []
     chunks = [items[i:i + per_page] for i in range(0, len(items), per_page)]
+    cols, gap, cw, ch = 3, 24, 290, 300
     for c, chunk in enumerate(chunks):
         im, d = page(start_n + len(pages))
-        d.text((80, 190), f"{num:02d}", font=serif(40, "Medium"), fill=SOFT, features=["lnum"])
-        d.text((80, 230), title + (" (cont.)" if c else ""), font=serif(78), fill=INK)
-        d.text((80, 335), sub, font=sans(26), fill=SOFT)
-        y = 400
-        for marca, modelo in chunk:
-            d.line([(80, y), (W - 80, y)], fill=LINE, width=1)
-            spaced(d, (80, y + 34), marca.upper(), sans(19, "SemiBold"), SOFT, 3, anchor="l")
-            name = modelo
-            f = serif(40, "Medium")
-            while d.textlength(name, font=f) > W - 160:
-                name = name[:-2]
-            if name != modelo:
-                name = name.rstrip(" -(") + "…"
-            d.text((80, y + 70), name, font=f, fill=INK, anchor="lm", features=["lnum"])
-            y += 96
-        d.line([(80, y), (W - 80, y)], fill=LINE, width=1)
+        d.text((80, 150), f"{num:02d}", font=serif(36, "Medium"), fill=SOFT, features=["lnum"])
+        d.text((80, 185), title + (" (cont.)" if c else ""), font=serif(70), fill=INK)
+        d.text((80, 282), sub, font=sans(24), fill=SOFT)
+        for k, (marca, modelo, idx) in enumerate(chunk):
+            x = 80 + (k % cols) * (cw + gap)
+            y = 350 + (k // cols) * 450
+            im.paste(tarjeta(marca, modelo, idx, (cw, ch)), (x, y))
+            spaced(d, (x, y + ch + 26), marca.upper(), sans(16, "SemiBold"), SOFT, 2, anchor="l")
+            f = serif(27, "Medium")
+            lines = wrap(d, modelo, f, cw)
+            if len(lines) > 3:
+                lines = lines[:3]
+                lines[2] = lines[2].rstrip(" -(") + "…"
+            for j, line in enumerate(lines):
+                d.text((x, y + ch + 50 + j * 30), line, font=f, fill=INK, features=["lnum"])
         pages.append(im)
     return pages
 
@@ -154,16 +189,20 @@ def cierre(n):
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = [r for r in csv.DictReader(open(ROOT / "productos.csv", encoding="utf-8"))
-            if r["marca"] not in EXCLUIR]
+    rows = []
+    for k, r in enumerate(csv.DictReader(open(ROOT / "productos.csv", encoding="utf-8"))):
+        r["_idx"] = k  # fila en productos.csv = nombre de la foto
+        if r["marca"] not in EXCLUIR:
+            rows.append(r)
     pages = [portada(), como_funciona(2)]
     usados = set()
     for num, (title, sub, prefs) in enumerate(CATEGORIAS, 1):
         items = []
         for i, r in enumerate(rows):
             if any(r["categoria_prenda"].startswith(p) for p in prefs):
-                items.append((r["marca"], r["modelo_exacto"]))
+                items.append((r["marca"], r["modelo_exacto"], r["_idx"]))
                 usados.add(i)
+        items.sort(key=lambda it: not any((FOTOS / f"{it[2]:02d}{e}").exists() for e in (".jpg", ".png")))
         pages += categoria_pages(num, title, sub, items, len(pages) + 1)
     faltan = [rows[i]["marca"] + " " + rows[i]["modelo_exacto"] for i in range(len(rows)) if i not in usados]
     assert not faltan, f"sin categoría: {faltan}"
