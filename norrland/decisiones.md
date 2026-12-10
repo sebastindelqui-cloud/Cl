@@ -7,7 +7,9 @@
 | 2026-12-10 | Etapa 1 entregada: `informe_grisch.md` | — | Aprobada (por el fundador) |
 | 2026-12-10 | Enfoque de mercado amplio: posicionamiento "lujo discreto / preppy masculino"; "Grisch" solo como gancho de contenido y hashtags | La palabra Grisch perdió fuerza en Suecia (Ungdomsbarometern 2024 → 2025); la estética de fondo sigue vigente | Aprobada (por el fundador) |
 | 2026-12-10 | Herramientas conectadas: Canva y Metricool (Instagram @norrlandstore y TikTok @norrlandstore, zona horaria Costa Rica). No se conecta TikTok for Business (anuncios pagados) en la fase de validación | Publicar y medir contenido orgánico sin gastar en anuncios | Aprobada (por el fundador) |
-| 2026-12-10 | Etapa 2 entregada: `mercado_cr.md`. Incluye corrección: sí existe tienda Polo Ralph Lauren en Multiplaza Escazú | — | **Pendiente de aprobación** |
+| 2026-12-10 | Etapa 2 entregada: `mercado_cr.md`. Incluye corrección: sí existe tienda Polo Ralph Lauren en Multiplaza Escazú | — | Aprobada (por el fundador) |
+| 2026-12-10 | Priorizar en el catálogo marcas escandinavas/europeas sin presencia confirmada en CR (GANT, Morris, Fred Perry, Axel Arigato, Edwin); Ralph Lauren y Lacoste solo como comparación de precio con la tienda local | Ralph Lauren y Lacoste ya tienen tienda oficial en Escazú; el diferencial está en lo que no hay en CR | Aprobada (por el fundador) |
+| 2026-12-10 | Etapa 3 entregada: `productos.csv` (18 productos: 6 vender, 7 probar, 3 descartar, 2 de comparación) | — | **Pendiente de aprobación** |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 
@@ -22,3 +24,11 @@
 - Cobro anticipado vía SINPE Móvil.
 - No usar la exención de US$500 para mercancía de reventa; consultar con un agente aduanero antes de la primera venta.
 - Empezar con prendas de entrada y rango medio por la caída del ingreso de los hogares en 2026.
+
+## Recomendaciones de la Etapa 3 (todavía no son decisiones)
+
+- Núcleo para vender: polos (GANT, Fred Perry M3600, Peak Performance), oxford GANT y chinos GANT.
+- Half-zips (GANT, Morris), Axel Arigato, Edwin y loafers Cole Haan: solo bajo pedido y con pago 100% anticipado; nunca comprar por adelantado.
+- Descartar Moncler y los modelos duplicados.
+- Ojo: los precios oficiales de GANT en EE. UU. (polo USD 150) son más altos que los de Ralph Lauren (USD 110) y Lacoste (USD 115); validar en la Etapa 5 si el precio final en CR es competitivo.
+- Los precios salen de capturas indexadas de las páginas oficiales (EE. UU./UE, 2026-12-10): confirmar el precio en vivo antes de cada cotización.
