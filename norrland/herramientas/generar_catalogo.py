@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Catálogo de Norrland (páginas 1080x1350 en PNG + un PDF para WhatsApp o mensajes directos).
+
+Lee productos.csv. No muestra precios: el precio final en colones depende del courier y de los
+impuestos, que todavía están POR VERIFICAR, así que se cotiza caso por caso.
+Excluye Goyard y Hermès mientras no haya un canal oficial verificable (regla 3; decisiones.md).
+Estilo del logo: fondo gris claro, NORRLAND espaciado en serif (Cormorant Garamond, licencia OFL).
+
+Uso:  python3 generar_catalogo.py <carpeta_salida>
+"""
+import csv
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "marca" / "fuentes"
+W, H = 1080, 1350
+BG, INK, SOFT, LINE = "#E1E1E2", "#2B2B2B", "#77777A", "#C4C4C7"
+INTER = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
+EXCLUIR = {"Goyard", "Hermès"}
+FECHA = "Diciembre 2026"
+
+CATEGORIAS = [  # (título, subtítulo, prefijos de categoria_prenda)
+    ("Polos", "Piqué, logo pequeño, corte a la medida", ["Polo"]),
+    ("Media cremallera", "Quarter-zip y half-zip de punto", ["Quarter-zip"]),
+    ("Camisas", "Oxford y lino", ["Camisa"]),
+    ("Pantalones", "Jeans rectos, chinos y shorts", ["Jeans", "Chinos", "Shorts"]),
+    ("Chaquetas y chalecos", "Para el frío o el viaje", ["Chaqueta", "Chaleco"]),
+    ("Calzado", "Tenis de perfil bajo, loafers y náuticos", ["Calzado"]),
+    ("Accesorios", "Relojes, gafas, cinturones y gorras", ["Accesorio"]),
+]
+
+
+def serif(size, weight="Regular", italic=False):
+    f = ImageFont.truetype(str(FONTS / ("CormorantGaramond-Italic.ttf" if italic else "CormorantGaramond.ttf")), size)
+    f.set_variation_by_axes([{"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}[weight]])
+    return f
+
+
+def sans(size, weight="Regular"):
+    return ImageFont.truetype(INTER.format(weight), size)
+
+
+def spaced(d, xy, text, font, fill, gap, anchor="m"):
+    """Texto con espaciado entre letras, como el logo. anchor 'm' = centrado, 'l' = izquierda."""
+    widths = [d.textlength(c, font=font) for c in text]
+    total = sum(widths) + gap * (len(text) - 1)
+    x = xy[0] - total / 2 if anchor == "m" else xy[0]
+    for c, w in zip(text, widths):
+        d.text((x, xy[1]), c, font=font, fill=fill, anchor="lm")
+        x += w + gap
+    return total
+
+
+def page(n=None):
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    spaced(d, (80, 70), "NORRLAND", serif(30, "Medium"), INK, 9, anchor="l")
+    if n:
+        d.text((W - 80, 70), str(n), font=sans(22), fill=SOFT, anchor="rm")
+    d.text((80, H - 64), "@norrlandstore", font=sans(22), fill=SOFT, anchor="lm")
+    d.text((W - 80, H - 64), "Originales · bajo pedido · Costa Rica", font=sans(22), fill=SOFT, anchor="rm")
+    return im, d
+
+
+def portada():
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    spaced(d, (W / 2, 600), "NORRLAND", serif(104), INK, 34)
+    d.line([(W / 2 - 60, 700), (W / 2 + 60, 700)], fill=SOFT, width=1)
+    d.text((W / 2, 760), "Catálogo", font=serif(54, italic=True), fill=INK, anchor="mm")
+    d.text((W / 2, 830), FECHA, font=sans(24), fill=SOFT, anchor="mm")
+    spaced(d, (W / 2, H - 110), "ESTILO DE ESTOCOLMO · ROPA ORIGINAL", sans(20, "Medium"), SOFT, 4)
+    return im
+
+
+def como_funciona(n):
+    im, d = page(n)
+    d.text((80, 230), "Cómo", font=serif(92), fill=INK)
+    d.text((80, 330), "funciona", font=serif(92, italic=True), fill=INK)
+    pasos = [
+        ("Elige", "Escoge la prenda en este catálogo y mándanos un mensaje con la talla y el color."),
+        ("Cotizamos", "Te damos el precio final en colones, con envío e impuestos incluidos, y el plazo de entrega."),
+        ("Pagas", "Si te convence, pagas el 100 % por adelantado."),
+        ("Compramos", "La compramos en la tienda oficial de la marca y te la entregamos en Costa Rica con el comprobante de compra."),
+    ]
+    y = 540
+    for k, (t, txt) in enumerate(pasos, 1):
+        d.text((80, y), f"0{k}", font=serif(44, "Medium"), fill=SOFT)
+        d.text((190, y + 2), t, font=sans(30, "SemiBold"), fill=INK)
+        lines = wrap(d, txt, sans(27), 780)
+        for j, line in enumerate(lines):
+            d.text((190, y + 52 + j * 38), line, font=sans(27), fill=INK)
+        y += 70 + 38 * len(lines) + 40
+    return im
+
+
+def wrap(d, text, font, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        test = (cur + " " + w).strip()
+        if d.textlength(test, font=font) <= width:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = w
+    return lines + [cur]
+
+
+def categoria_pages(num, title, sub, items, start_n, per_page=8):
+    pages = []
+    chunks = [items[i:i + per_page] for i in range(0, len(items), per_page)]
+    for c, chunk in enumerate(chunks):
+        im, d = page(start_n + len(pages))
+        d.text((80, 190), f"{num:02d}", font=serif(40, "Medium"), fill=SOFT, features=["lnum"])
+        d.text((80, 230), title + (" (cont.)" if c else ""), font=serif(78), fill=INK)
+        d.text((80, 335), sub, font=sans(26), fill=SOFT)
+        y = 400
+        for marca, modelo in chunk:
+            d.line([(80, y), (W - 80, y)], fill=LINE, width=1)
+            spaced(d, (80, y + 34), marca.upper(), sans(19, "SemiBold"), SOFT, 3, anchor="l")
+            name = modelo
+            f = serif(40, "Medium")
+            while d.textlength(name, font=f) > W - 160:
+                name = name[:-2]
+            if name != modelo:
+                name = name.rstrip(" -(") + "…"
+            d.text((80, y + 70), name, font=f, fill=INK, anchor="lm", features=["lnum"])
+            y += 96
+        d.line([(80, y), (W - 80, y)], fill=LINE, width=1)
+        pages.append(im)
+    return pages
+
+
+def cierre(n):
+    im = Image.new("RGB", (W, H), INK)
+    d = ImageDraw.Draw(im)
+    spaced(d, (W / 2, 470), "NORRLAND", serif(76), "#EDEDEE", 26)
+    d.text((W / 2, 610), "¿Te gustó algo?", font=serif(64, italic=True), fill="#EDEDEE", anchor="mm")
+    d.text((W / 2, 690), "Escríbenos por mensaje directo y te cotizamos.", font=sans(28), fill="#BDBDC0", anchor="mm")
+    d.rounded_rectangle([W / 2 - 230, 780, W / 2 + 230, 860], radius=40, outline="#EDEDEE", width=2)
+    d.text((W / 2, 820), "@norrlandstore", font=sans(32, "SemiBold"), fill="#EDEDEE", anchor="mm")
+    d.text((W / 2, 930), "Instagram · TikTok", font=sans(24), fill="#9A9A9E", anchor="mm")
+    notas = ["Solo productos originales, comprados en la tienda oficial de cada marca.",
+             "Precios en colones al cotizar: incluyen envío e impuestos.",
+             "Disponibilidad, tallas y colores sujetos a la tienda oficial."]
+    for k, t in enumerate(notas):
+        d.text((W / 2, 1110 + k * 40), t, font=sans(22), fill="#9A9A9E", anchor="mm")
+    return im
+
+
+def main(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [r for r in csv.DictReader(open(ROOT / "productos.csv", encoding="utf-8"))
+            if r["marca"] not in EXCLUIR]
+    pages = [portada(), como_funciona(2)]
+    usados = set()
+    for num, (title, sub, prefs) in enumerate(CATEGORIAS, 1):
+        items = []
+        for i, r in enumerate(rows):
+            if any(r["categoria_prenda"].startswith(p) for p in prefs):
+                items.append((r["marca"], r["modelo_exacto"]))
+                usados.add(i)
+        pages += categoria_pages(num, title, sub, items, len(pages) + 1)
+    faltan = [rows[i]["marca"] + " " + rows[i]["modelo_exacto"] for i in range(len(rows)) if i not in usados]
+    assert not faltan, f"sin categoría: {faltan}"
+    pages.append(cierre(len(pages) + 1))
+    for k, p in enumerate(pages, 1):
+        p.save(out / f"{k:02d}.png")
+    pages[0].save(out / "catalogo_norrland.pdf", save_all=True, append_images=pages[1:], resolution=144)
+    print(f"ok {len(pages)} páginas, {len(usados)} productos en {out}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "catalogo")
