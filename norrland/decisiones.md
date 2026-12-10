@@ -18,6 +18,7 @@
 | 2026-12-10 | Etapa 6 entregada: `contenido.md` (30 vídeos, 14-dic-2026 a 12-ene-2027; Instagram 10:00 y TikTok 18:00) | — | Aprobada (por el fundador) |
 | 2026-12-10 | Crear en Canva los 7 vídeos de la semana 1 para revisión antes de programar en Metricool | — | Aprobada (por el fundador) |
 | 2026-12-10 | Canva bloqueó la creación de diseños y de imágenes (desactivadas por el administrador del equipo). Los 7 vídeos se generaron como MP4 fuera de Canva (`videos/semana1/`), sin voz ni música, para terminarlos en Canva o CapCut. Corregido el guion del día 5 (GANT) con un dato verificado | No eludir la restricción del administrador | **Pendiente de revisión** |
+| 2026-12-10 | Investigación de formatos de TikTok (`formatos_tiktok.md`): el vídeo es el formato principal (Buffer: +77 % de interacción frente a carruseles), de 15 a 30 s; el carrusel queda como prueba (1 de cada 5). Se hicieron ejemplos de 6 formatos de vídeo y un carrusel (`videos/formatos/`). Los formatos de textura, flat-lay y unboxing quedan pendientes hasta tener prendas reales | No usar fotos de campaña de las marcas | **Pendiente de revisión** |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 
