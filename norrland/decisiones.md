@@ -9,7 +9,9 @@
 | 2026-12-10 | Herramientas conectadas: Canva y Metricool (Instagram @norrlandstore y TikTok @norrlandstore, zona horaria Costa Rica). No se conecta TikTok for Business (anuncios pagados) en la fase de validación | Publicar y medir contenido orgánico sin gastar en anuncios | Aprobada (por el fundador) |
 | 2026-12-10 | Etapa 2 entregada: `mercado_cr.md`. Incluye corrección: sí existe tienda Polo Ralph Lauren en Multiplaza Escazú | — | Aprobada (por el fundador) |
 | 2026-12-10 | Priorizar en el catálogo marcas escandinavas/europeas sin presencia confirmada en CR (GANT, Morris, Fred Perry, Axel Arigato, Edwin); Ralph Lauren y Lacoste solo como comparación de precio con la tienda local | Ralph Lauren y Lacoste ya tienen tienda oficial en Escazú; el diferencial está en lo que no hay en CR | Aprobada (por el fundador) |
-| 2026-12-10 | Etapa 3 entregada: `productos.csv` (18 productos: 6 vender, 7 probar, 3 descartar, 2 de comparación) | — | **Pendiente de aprobación** |
+| 2026-12-10 | Etapa 3 entregada: `productos.csv` (18 productos: 6 vender, 7 probar, 3 descartar, 2 de comparación) | — | Aprobada (por el fundador) |
+| 2026-12-10 | El fundador conseguirá los precios de un polo básico en las tiendas Ralph Lauren y Lacoste de Multiplaza Escazú | Comparar precio local vs. costo puesto en CR | Tarea pendiente (fundador) |
+| 2026-12-10 | Etapa 4 entregada: `proveedores.csv` (18 entradas: 7 tiendas oficiales, 3 minoristas multimarca, 3 couriers, 2 canales mayoristas, 1 descartado, 2 servicios legales) | — | **Pendiente de aprobación** |
 
 ## Recomendaciones de la Etapa 1 (todavía no son decisiones)
 
@@ -32,3 +34,12 @@
 - Descartar Moncler y los modelos duplicados.
 - Ojo: los precios oficiales de GANT en EE. UU. (polo USD 150) son más altos que los de Ralph Lauren (USD 110) y Lacoste (USD 115); validar en la Etapa 5 si el precio final en CR es competitivo.
 - Los precios salen de capturas indexadas de las páginas oficiales (EE. UU./UE, 2026-12-10): confirmar el precio en vivo antes de cada cotización.
+
+## Recomendaciones de la Etapa 4 (todavía no son decisiones)
+
+- Comprar solo en tiendas oficiales de cada marca; minoristas multimarca solo como respaldo.
+- Ruta base: tienda oficial de EE. UU. → casillero en Miami → courier a CR (Aeropost/JetBox/Box Correos, a cotizar).
+- Descartar los revendedores de excedentes (Merkandi, Qogita): no hay garantía de originalidad.
+- No intentar canales mayoristas (GANT, Fred Perry) hasta validar ventas.
+- Antes de la primera venta: consulta con un agente aduanero (DAI y régimen comercial) e inscripción en Hacienda (TRIBU-CR).
+- Hacer un pedido de prueba (1 prenda) para medir costo y tiempo reales antes de cotizar a clientes.
